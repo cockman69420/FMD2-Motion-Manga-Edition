@@ -32,11 +32,11 @@ Der er ikke foretaget ændringer i din eksisterende FMD2-installation. Rul tilba
 
 Almindelige website-moduler og databaseopdateringer beholder FMD2's officielle feeds. Motion-modulet beskyttes mod overskrivning og sletning. En officiel programopdatering blokeres, hvis den ville erstatte Motion-versionen.
 
-GitHub-workflows til synkronisering, Windows-build og test følger med kildekoden. De er **ikke aktiveret på en GitHub-konto i denne levering**. Når fork'en er oprettet og forbundet, kan nye fork-pakker bruge en særskilt opdateringskanal med SHA-256-kontrol. Se `motion\UPDATES.md`.
+GitHub-workflows til synkronisering, Windows-build og test ligger i fork'en på branchen motion-manga. Den portable udgave peger på fork'ens opdateringskanal med SHA-256-kontrol. Kanalen tilbyder en opdatering, når en nyere Motion-release er udgivet. Se motion/UPDATES.md.
 
 ## Kendte begrænsninger
 
-Denne udgave er bygget og testet på Windows x64. Windows 10 og Windows 11 er målplatforme; der er ikke gennemført en separat fuld test på begge operativsystemer. Der leveres ikke en 32-bit-udgave.
+Denne udgave er bygget og testet på Windows 10 x64. Windows 11 er en målplatform, som endnu mangler sin egen test. Der leveres en 64-bit-udgave.
 
 Læsningen foregår i browseren, åbnet fra FMD2's menu. Der er ikke indlejret en browser direkte i FMD2-vinduet. MP4/WebM afhænger af browserens codecs. HLS/DASH, DRM, beskyttede streamingtjenester og interaktive hjemmesider arkiveres ikke. Ukendte medieformater og tomme kapitler meldes som fejl frem for at blive registreret som fuldførte kapitler.
 

@@ -15,7 +15,7 @@ if($LASTEXITCODE){throw 'Source archive failed'}
 Expand-Archive -LiteralPath $tempZip -DestinationPath $code
 Remove-Item -LiteralPath $tempZip
 $patch=Join-Path $Destination 'motion-changes.patch'
-& git -c safe.directory=$root -C $root diff --binary --output=$patch 2.0.34.5 HEAD
+& git -c safe.directory=$root -C $root diff --binary --output=$patch 64fe87d04a0bf6ff371d79f3575e10e8d55d7f77 HEAD
 if($LASTEXITCODE){throw 'Fork patch export failed'}
 $deps=Join-Path $Destination 'dependency-sources'
 New-Item -ItemType Directory $deps | Out-Null

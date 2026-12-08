@@ -31,9 +31,7 @@ Tekstkonflikter er ikke den eneste risiko. En officiel ændring kan også introd
 
 ## Aktivér på GitHub
 
-GitHub-forbindelsen er tilgængelig, men fjernfork'en er endnu ikke oprettet. Kildefork'en og workflows er klargjort lokalt. Oprettelsen af repository kræver også et browserlogin, fordi den tilsluttede GitHub-forbindelse ikke har en handling til at oprette repositories. Der er endnu ikke kørt GitHub-hostede Actions.
-
-Opret en fork på den ønskede konto. Genskab Git-historikken fra den officielle repo og `motion-changes.patch` i kildepakken, eller publicér den allerede klargjorte lokale `motion-manga`-branch. Behold den officielle repo som remote `upstream`, og brug din egen fork som `origin`. Sæt Motion-branchen som standardbranch. I repo-indstillingerne skal Actions være aktiveret, og **Allow GitHub Actions to create and approve pull requests** skal tillade oprettelse af PR'er. GitHub-workflowet anmoder selv om de nødvendige repo-rettigheder. Brug branch-beskyttelse med krav om grønne tests.
+Kildekoden og workflows ligger på [Motion-branchen i fork'en](https://github.com/cockman69420/FMD2-Motion-Manga-Edition/tree/motion-manga). GitHub kører planlagte workflows fra standardbranchen. Sæt motion-manga som standardbranch, aktivér Actions og Issues i fork'en, og tillad, at workflowet opretter pull requests. Byggejobs har læseadgang, mens synkroniseringsjobbet anmoder om de rettigheder, der kræves for at oprette forslag og konfliktrapporter. Bevar den officielle Git-historik med en almindelig merge.
 
 ## Udgivelser og opdateringskanal
 
@@ -44,7 +42,7 @@ Opret en fork på den ønskede konto. Genskab Git-historikken fra den officielle
 
 Manifestet indeholder både `version`, `motion_version`, downloadadresse, ændringslogadresse og SHA-256. Programmet accepterer kun HTTPS GitHub-releasepakker med navnet `fmd-motion_...` fra en anden repo end originalen og verificerer filens SHA-256 før lagring og genstart. Dette er integritetskontrol og beskyttelse mod utilsigtet overskrivning, ikke en digital signatur eller en garanti mod kompromittering af fork'ens konto.
 
-I den lokalt leverede pakke bruges stadig det officielle feed til at opdage nyere upstream-versioner. Installationen af sådanne officielle binærpakker afvises. Man skal derfor installere en fremtidig, godkendt Motion-pakke manuelt første gang, eller angive fork'ens manifestadresse i `config.json`, når den findes. Website-moduler og databaser kan fortsat opdateres fra originalen. Motion-specifikke Lua-filer opdateres gennem fork-pakkerne.
+Den portable pakke peger på fork'ens opdateringsmanifest. Automatisk opdatering kræver en udgivet Motion-release med manifestet. Website-moduler og databaser bruger fortsat de officielle kilder.
 
 ## Lokal validering
 
@@ -53,3 +51,5 @@ I den lokalt leverede pakke bruges stadig det officielle feed til at opdage nyer
 `motion/tests/sync-tests.ps1` verificerer både en ren merge og en konflikt med syntetiske lokale repositories. Testen kontrollerer, at tilpasningen bevares, og at konfliktens sti bliver registreret.
 
 GitHub-referencer: https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows og https://docs.github.com/en/actions/reference/security/secure-use.
+
+En lokal prøve med den officielle revision 7d34c73a03f0 fandt konflikter i baseunits/uBaseUnit.pas og lua/modules/MangaDistrict.lua. Motion 0.1.0 er bygget på FMD2 2.0.34.5. En senere integration skal bevare begge motion-tilpasninger og bestå testene.

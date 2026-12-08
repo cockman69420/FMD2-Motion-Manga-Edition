@@ -72,8 +72,9 @@ jobs:
           path: |
             .motion-build/*.log
             .motion-build/*.7z
-            .motion-build/*.zip
+            .motion-build/fmd-motion-source.zip
             .motion-build/motion-latest.json
             .motion-build/browser-results/
-            .motion-build/sync-tests/
+            .motion-build/sync-tests/*/*.json
+          include-hidden-files: true
           if-no-files-found: error
