@@ -24,7 +24,7 @@ Læsning er en selvstændig, afhængighedsfri HTML-fil åbnet fra én ekstra FMD
 2. Hvis revisionen allerede er indeholdt, afslut uden ændringer.
 3. Opret en separat `automation/upstream-...`-branch og foretag en almindelig Git-merge. Der bruges ikke force-push eller automatisk valg af upstream-filer.
 4. Ved konflikt: registrér filstier i `sync-result.json`, opret en GitHub-issue, gem rapporten som Actions-artifact og afbryd mergen. Tilpasningerne bliver på standardbranchen.
-5. Ved ren merge: opret en pull request og kald Windows-build og tests direkte som genbrugelig workflow. Det er nødvendigt, fordi ændringer oprettet med `GITHUB_TOKEN` ikke automatisk udløser en ny workflow-kørsel.
+5. Ved ren merge publicerer workflowet en gennemgangsbranch, opretter en issue med link til sammenligningen og kører Windows-build og tests. En vedligeholder kan åbne en pull request fra sammenligningen efter testen.
 6. Ingen automatisk merge eller automatisk udskiftning af brugerens program. En vedligeholder gennemgår og accepterer ændringen efter grønne tests.
 
 Tekstkonflikter er ikke den eneste risiko. En officiel ændring kan også introducere en ny konverteringsvej, som ikke rammer en konflikt. Gennemgå derfor især downloader, ImageMagick, pakning og Lua-API ved en opdatering. Den aktuelle baseline har ikke master-branchens nyere ImageMagick-pipeline; den skal have samme beskyttelse, når den integreres. Hele upstream-master er ikke på forhånd accepteret som kompatibel.
