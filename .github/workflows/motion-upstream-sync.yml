@@ -13,7 +13,6 @@ jobs:
     runs-on: windows-2022
     permissions:
       contents: write
-      pull-requests: write
       issues: write
     outputs:
       branch: ${{ steps.merge.outputs.branch }}

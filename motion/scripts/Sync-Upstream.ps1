@@ -47,12 +47,15 @@ Git-Checked @('commit','-m',('Merge official FMD2 '+$upstream+' for Motion revie
 if (!$NoPublish) {
     & git ls-remote --exit-code --heads origin $branch *> $null
     if ($LASTEXITCODE -ne 0) { Git-Checked @('push','origin',('HEAD:refs/heads/'+$branch)) | Out-Null }
-    $prs = & gh pr list --head $branch --state open --json number | ConvertFrom-Json
-    if ($LASTEXITCODE) { throw 'Could not check existing sync pull requests.' }
-    if (!$prs.Count) {
-        "Integrates official FMD2 $upstream. Motion support must pass native and offline browser tests. Review before merging; no automatic merge or binary replacement." | Set-Content -LiteralPath 'upstream-pr.md' -Encoding utf8
-        & gh pr create --base $BaseBranch --head $branch --title ('Sync official FMD2 '+$upstream.Substring(0,12)) --body-file upstream-pr.md
-        if ($LASTEXITCODE) { throw 'Could not create the upstream review pull request.' }
+    $title = '[upstream review] '+$upstream.Substring(0,12)
+    $issuesJson = & gh issue list --state open --search "$title in:title" --json number,title
+    if ($LASTEXITCODE) { throw 'Could not check existing upstream review issues.' }
+    $issues = @($issuesJson | ConvertFrom-Json | Where-Object { $_.title -eq $title })
+    if (!$issues.Count) {
+        $compareURL = "https://github.com/$env:GITHUB_REPOSITORY/compare/${BaseBranch}...${branch}"
+        "Official revision: $upstream`n`n[Review the upstream merge]($compareURL) and open a pull request from the comparison page after CI finishes. The scheduled job publishes the candidate branch and runs the Windows and offline reader tests." | Set-Content -LiteralPath 'upstream-review.md' -Encoding utf8
+        & gh issue create --title $title --body-file upstream-review.md
+        if ($LASTEXITCODE) { throw 'Could not register the upstream review issue.' }
     }
 }
 Save-Result 'merged-for-review' $upstream $branch @()

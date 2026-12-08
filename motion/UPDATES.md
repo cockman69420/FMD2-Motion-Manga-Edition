@@ -31,7 +31,7 @@ Tekstkonflikter er ikke den eneste risiko. En officiel ændring kan også introd
 
 ## Aktivér på GitHub
 
-Kildekoden og workflows ligger på [Motion-branchen i fork'en](https://github.com/cockman69420/FMD2-Motion-Manga-Edition/tree/motion-manga). GitHub kører planlagte workflows fra standardbranchen. Sæt motion-manga som standardbranch, aktivér Actions og Issues i fork'en, og tillad, at workflowet opretter pull requests. Byggejobs har læseadgang, mens synkroniseringsjobbet anmoder om de rettigheder, der kræves for at oprette forslag og konfliktrapporter. Bevar den officielle Git-historik med en almindelig merge.
+Kildekoden og workflows ligger på [Motion-branchen i fork'en](https://github.com/cockman69420/FMD2-Motion-Manga-Edition/tree/motion-manga). GitHub kører planlagte workflows fra standardbranchen. Sæt motion-manga som standardbranch, og aktivér Actions og Issues i fork'en. Workflowet bruger issues til at foreslå ændringer og behøver derfor ingen rettighed til at oprette eller godkende pull requests. Byggejobs har læseadgang, mens synkroniseringsjobbet anmoder om de rettigheder, der kræves for at oprette forslag og konfliktrapporter. Bevar den officielle Git-historik med en almindelig merge.
 
 ## Udgivelser og opdateringskanal
 
